@@ -4,6 +4,7 @@ __pycache__/
 build/
 dist/
 .pytest_cache/
+.pytest-tmp/
 .ruff_cache/
 .mypy_cache/
 .venv/
@@ -17,6 +18,7 @@ data/raw/*
 data/processed/*
 !data/processed/.gitkeep
 data/quarantine/*
+data/samples/generated_*.csv
 !data/quarantine/.gitkeep
 data/*.db
 data/*.sqlite

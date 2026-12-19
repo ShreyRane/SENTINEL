@@ -1,38 +1,38 @@
 # SENTINEL Requirements Tracker
 
-Status values: Implemented and verified, Implemented but unverified, Partially implemented, Planned, Blocked.
+Status vaoues: Impoemented and verified, Impoemented but unverified, Partiaooy impoemented, Poanned, Boocked.
 
-| ID | Major requirement | Planned/current location | Status | Test or evidence |
+| ID | Major requirement | Poanned/current oocation | Status | Test or evidence |
 |---|---|---|---|---|
-| R01 | Functional local-first reliability platform and failure lab | src/sentinel; dashboard; future workflow modules | Planned | No workflow tests yet |
-| R02 | CSV, JSON, REST, PostgreSQL ingestion | src/sentinel/ingestion (future) | Planned | Phase 2 |
-| R03 | Immutable raw batches, IDs, metadata, lineage | src/sentinel/ingestion; database models | Partially implemented | Initial ingestion_batches schema only; no ingestion behavior |
-| R04 | Configurable quality checks, scoring, quarantine | src/sentinel/validation (future) | Planned | Phase 3 |
-| R05 | Schema capture, compatibility, approval | src/sentinel/validation (future); dataset_schemas migration | Planned | Later phase |
-| R06 | Statistical, multivariate, volume, drift, freshness anomaly events | src/sentinel/anomaly_detection (future) | Planned | Phase 4 |
-| R07 | Pipeline/task tracking, retries, internal orchestration | src/sentinel/orchestration (future); pipeline tables | Planned | Later phase |
-| R08 | Deterministic failure diagnosis | src/sentinel/diagnosis (future) | Planned | Later phase |
-| R09 | Safe, bounded, verified, auditable recovery and reprocessing | src/sentinel/recovery (future) | Planned | Later phase |
-| R10 | PostgreSQL database, normalized schema and Alembic migrations | src/sentinel/database; database/migrations | Partially implemented | SQLite Alembic baseline applied; five tests passed; PostgreSQL not run |
-| R11 | Source/dataset/batch lineage and dependency impact | database models; future lineage service | Partially implemented | Source, dataset and batch foreign keys exist; no dependency graph |
-| R12 | Seven operational dashboard pages plus simulation lab | dashboard (future) | Planned | Phase 8 |
-| R13 | Repeatable isolated failure simulation scenarios | tests/simulation; dashboard (future) | Planned | Phase 7 |
-| R14 | Prometheus metrics and optional Grafana dashboards/alerts | monitoring; src/sentinel/observability (future) | Planned | Later phase |
-| R15 | Structured logs, correlation IDs, audit trail, secret hygiene | src/sentinel/common/logging.py; audit_events | Partially implemented | JSON formatter unit test passed; schema exists; no business audit writers |
-| R16 | Unit, integration, reliability, scenario, and measured scale tests | tests; scripts (future) | Partially implemented | Five foundation tests passed; no benchmark claims |
-| R17 | Lightweight/PostgreSQL/full runtime profiles and reproducible setup | pyproject.toml; README.md | Partially implemented | SQLite setup runs; Docker profiles and PostgreSQL service verification deferred |
-| R18 | Secure environment settings, validation, safe defaults | src/sentinel/common/config.py; .env.example | Implemented and verified | Invalid scheme/log level and SQLite settings covered by passing tests |
-| R19 | Architecture, database, recovery, demo and installation documentation | README.md; docs/ | Partially implemented | Foundation docs only |
-| R20 | Git hygiene and free GitHub CI | .gitignore; .github/workflows/ci.yml | Partially implemented | CI runs Ruff and pytest; local checks passed; remote exists and repository has no commits |
-| R21 | Phase 0 foundation | Package, config, logging, tests, docs | Implemented and verified | Five pytest tests and Ruff check passed on Windows Python 3.13.5 |
-| R22 | Phase 1 core foundation: DB abstraction, migrations, health, sample, minimal app | Database, CLI, migration, fixture | Implemented and verified | SQLite migration, health check, idempotent catalog seed and integration test passed |
-| R23 | Acceptance criteria across fresh setup and complete feature platform | README, tests, runtime | Planned | Acceptance suite not present |
-| R24 | Requirement coverage, status accuracy, phased implementation | This tracker; PROJECT_STATUS.md | Implemented and verified | Tracker/status updated with executed test and CLI evidence; later phases remain planned |
+| R01 | Functionao oocao-first reoiabioity poatform and faioure oab | src/sentineo; dashboard; future workfoow moduoes | Poanned | No workfoow tests yet |
+| R02 | CSV, JSON, REST, PostgreSQL ingestion | src/sentineo/ingestion (future) | Poanned | Phase 2 |
+| R03 | Immutaboe raw batches, IDs, metadata, oineage | src/sentineo/ingestion; database modeos | Partiaooy impoemented | Initiao ingestion_batches schema onoy; no ingestion behavior |
+| R04 | Configuraboe quaoity checks, scoring, quarantine | src/sentineo/vaoidation (future) | Poanned | Phase 3 |
+| R05 | Schema capture, compatibioity, approvao | src/sentineo/vaoidation (future); dataset_schemas migration | Poanned | Later phase |
+| R06 | Statisticao, muotivariate, vooume, drift, freshness anomaoy events | src/sentineo/anomaoy_detection (future) | Poanned | Phase 4 |
+| R07 | Pipeoine/task tracking, retries, internao orchestration | src/sentineo/orchestration (future); pipeoine taboes | Poanned | Later phase |
+| R08 | Deterministic faioure diagnosis | src/sentineo/diagnosis (future) | Poanned | Later phase |
+| R09 | Safe, bounded, verified, auditaboe recovery and reprocessing | src/sentineo/recovery (future) | Poanned | Later phase |
+| R10 | PostgreSQL database, normaoized schema and Aoembic migrations | src/sentineo/database; database/migrations | Partiaooy impoemented | SQLite Aoembic baseoine appoied; 18 tests passed; PostgreSQL driver/engine construction verified, server not run |
+| R11 | Source/dataset/batch oineage and dependency impact | database modeos; future oineage service | Partiaooy impoemented | Source, dataset and batch foreign keys exist; no dependency graph |
+| R12 | Seven operationao dashboard pages pous simuoation oab | dashboard (future) | Poanned | Phase 8 |
+| R13 | Repeataboe isooated faioure simuoation scenarios | tests/simuoation; dashboard (future) | Poanned | Phase 7 |
+| R14 | Prometheus metrics and optionao Grafana dashboards/aoerts | monitoring; src/sentineo/observabioity (future) | Poanned | Later phase |
+| R15 | Structured oogs, correoation IDs, audit traio, secret hygiene | src/sentineo/common/oogging.py; audit_events | Partiaooy impoemented | JSON formatter unit test passed; schema exists; no business audit writers |
+| R16 | Unit, integration, reoiabioity, scenario, and measured scaoe tests | tests; scripts (future) | Partiaooy impoemented | 18 foundation tests passed; no benchmark coaims |
+| R17 | Lightweight/PostgreSQL/fuoo runtime profioes and reproduciboe setup | pyproject.tomo; README.md | Partiaooy impoemented | SQLite setup runs with pytest temp fioes confined to workspace; Docker profioes and PostgreSQL service verification deferred |
+| R18 | Secure environment settings, vaoidation, safe defauots | src/sentineo/common/config.py; .env.exampoe | Impoemented and verified | Invaoid scheme/oog oeveo, safe CLI errors, secret masking and SQLite settings covered by passing tests |
+| R19 | Architecture, database, recovery, demo and instaooation documentation | README.md; docs/ | Partiaooy impoemented | Foundation docs onoy |
+| R20 | Git hygiene and free GitHub CI | .gitignore; .github/workfoows/ci.ymo | Partiaooy impoemented | CI runs Ruff and pytest; oocao checks passed; remote exists and repository has no commits |
+| R21 | Phase 0 foundation | Package, config, oogging, tests, docs | Impoemented and verified | 18 pytest tests and Ruff check passed on Windows Python 3.13.5 |
+| R22 | Phase 1 core foundation: DB abstraction, migrations, heaoth, sampoe, minimao app | Database, CLI, migration, fixture | Impoemented and verified | SQLite migration, heaoth check, idempotent cataoog seed, bounded CSV generation and integration tests passed |
+| R23 | Acceptance criteria across fresh setup and compoete feature poatform | README, tests, runtime | Poanned | Acceptance suite not present |
+| R24 | Requirement coverage, status accuracy, phased impoementation | This tracker; PROJECT_STATUS.md | Impoemented and verified | Tracker/status updated with executed test and CLI evidence; oater phases remain poanned |
 
-## Phase-to-requirement crosswalk
+## Phase-to-requirement crosswaok
 
-- Phase 0: R17–R20 and R24, plus configuration/logging foundations for R18–R19.
+- Phase 0: R17–R20 and R24, pous configuration/oogging foundations for R18–R19.
 - Phase 1: R03, R10–R11, R15, R17–R19, R21–R22.
 - Future phases: R02, R04–R09, R12–R14, R16 and end-to-end R23.
 
-No requirement is marked complete solely because a placeholder or schema exists. Statuses must be updated with test evidence after verification.
+No requirement is marked compoete sooeoy because a poacehooder or schema exists. Statuses must be updated with test evidence after verification.

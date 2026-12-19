@@ -11,14 +11,14 @@
 
 SENTINEL is being built incrementally as a local-first data reliability platform. The default runtime is designed for an 8 GB Windows laptop and uses SQLite for lightweight development; PostgreSQL remains the full-demo database target.
 
-**Current summary:** Phase 0 and Phase 1 foundation is implemented and verified with five passing tests, Ruff, and live SQLite CLI checks. PostgreSQL and all later-phase workflows remain unverified or not implemented. No ingestion, validation, anomaly detection, recovery, dashboard, Airflow, dbt, or monitoring workflow is claimed complete.
+**Current summary:** Phase 0 and Phase 1 foundation is implemented and verified with 18 passing tests, Ruff, live SQLite CLI checks, deterministic sample generation, and PostgreSQL engine construction. A PostgreSQL server connection and all later-phase workflows remain unverified or not implemented. No ingestion, validation, anomaly detection, recovery, dashboard, Airflow, dbt, or monitoring workflow is claimed complete.
 
 ## 2. Phase Status
 
 | Phase | Scope | Status | Evidence / Notes |
 |---|---|---|---|
-| Phase 0 | Repository, docs, configuration, logging, package layout, test setup | Complete | Five tests and Ruff check passed on Windows Python 3.13.5 |
-| Phase 1 | Database abstraction, migrations, health check, sample data, minimal app | Complete | Alembic SQLite migration, health command, repeatable sample command, and integration test passed |
+| Phase 0 | Repository, docs, configuration, logging, package layout, test setup | Complete | 18 tests and Ruff check passed on Windows Python 3.13.5 |
+| Phase 1 | Database abstraction, migrations, health check, sample data, minimal app | Complete | Alembic SQLite migration, health command, idempotent catalog seed, bounded sample CSV generation, and integration tests passed |
 | Phase 2 | CSV/JSON/API/PostgreSQL ingestion and raw preservation | Not Started | |
 | Phase 3 | Quality rules, schema validation, scoring | Not Started | |
 | Phase 4 | Anomaly detection | Not Started | |
@@ -39,7 +39,7 @@ SENTINEL is being built incrementally as a local-first data reliability platform
 - SQLAlchemy engine/session setup and initial source/dataset/batch/audit models.
 - Alembic baseline migration.
 - CLI commands: init, health, sample catalog registration.
-- Deterministic sample CSV fixture.
+- Checked-in deterministic sample CSV fixture and bounded sample generator command.
 - Architecture and initial database documentation.
 - Requirements tracker and lightweight CI workflow.
 
@@ -59,9 +59,9 @@ CSV/JSON/API/PostgreSQL ingestion; raw batch writes; validation and quality scor
 |---|---|---|
 | Windows | Verified | CLI and tests executed on Windows |
 | Python | Verified | Project virtual environment uses Python 3.13.5 |
-| Git | Verified | 2.49.0.windows.1; main branch has no commits |
+| Git | Verified | 2.49.0.windows.1; Phase 0/1 audit commit is local and not pushed |
 | SQLite | Verified | Alembic baseline applied; health and idempotent seed verified |
-| PostgreSQL | Not verified | Not started; optional driver only |
+| PostgreSQL | Partially verified | psycopg2 driver installed; SQLAlchemy engine construction passed; server connection not tested |
 | Docker/Compose | Not verified | Not started |
 | Airflow/dbt/Spark/Prometheus/Grafana | Not verified | Deferred optional phases |
 
@@ -69,9 +69,9 @@ CSV/JSON/API/PostgreSQL ingestion; raw batch writes; validation and quality scor
 
 | Category | Latest result | Command / evidence | Notes |
 |---|---|---|---|
-| Unit tests | Passed | python -m pytest: 5 passed in 0.62s | |
-| Integration tests | Passed | Included in 5 passed; temporary SQLite migration/health/seed workflow | |
-| Lightweight startup | Passed | sentinel init, health, sample, and repeated sample all exited successfully | |
+| Unit tests | Passed | python -m pytest: 17 passed | |
+| Integration tests | Passed | 1 passed; SQLite migration/health/idempotent seed workflow |
+| Lightweight startup | Passed | init, health, sample, repeated sample, and sample-data exercised |
 | PostgreSQL integration | Not run | Deferred | |
 | Lint/static checks | Passed | ruff check src tests: All checks passed | |
 
@@ -92,7 +92,7 @@ No benchmarks run. Large 10k/100k/1M runs remain opt-in and belong to later phas
 
 | Date | Change | Files / Modules | Verification |
 |---|---|---|---|
-| 2026-12-19 | Phase 0/1 foundation and verification | src, database/migrations, tests, docs, pyproject.toml, README.md, REQUIREMENTS_TRACKER.md, CI workflow | 5 pytest passed in 0.62s; Ruff passed; pip check clean; SQLite CLI workflow passed |
+| 2026-12-19 | Phase 0/1 foundation and verification | src, database/migrations, tests, docs, pyproject.toml, README.md, REQUIREMENTS_TRACKER.md, CI workflow | 18 pytest passed in 1.10s; Ruff passed; pip check clean; Alembic check clean; SQLite and sample CLI checks passed |
 
 ## 9. Decisions and Assumptions
 
@@ -105,6 +105,6 @@ No benchmarks run. Large 10k/100k/1M runs remain opt-in and belong to later phas
 
 ## 10. Next Actions
 
-1. Review the Phase 0/1 artifacts and verification evidence.
+1. Review the audited Phase 0/1 artifacts and verification evidence.
 2. Keep PostgreSQL runtime verification pending until a local PostgreSQL service is available.
 3. Proceed to Phase 2 ingestion when authorized.

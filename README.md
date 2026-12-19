@@ -10,7 +10,7 @@ SENTINEL is a local-first data reliability platform. This repository is at the p
 - Alembic migration workflow
 - SQLite as the low-resource development default; PostgreSQL remains the full-demo database target
 - CLI commands for migration, connectivity check, and idempotent sample catalog registration
-- Deterministic sample CSV fixture
+- Bounded deterministic sample CSV generation under data/samples
 
 See PROJECT_STATUS.md for verified status and REQUIREMENTS_TRACKER.md for requirement coverage.
 
@@ -32,13 +32,14 @@ If Python 3.13 is not installed, use an installed 3.11 or 3.12 interpreter.
     sentinel init
     sentinel health
     sentinel sample
+    sentinel sample-data --rows 24
     python -m pytest
 
-The default SQLite file is data/sentinel.db. Set SENTINEL_DATABASE_URL to a SQLite URL to use another local database. Relative SQLite paths resolve from the repository root.
+The default SQLite file is data/sentinel.db. Set SENTINEL_DATABASE_URL to a SQLite URL to use another local database. Relative SQLite paths resolve from the repository root. Sample generation writes only within data/samples, refuses to overwrite an existing file, and accepts between 1 and 100,000 rows.
 
 ## PostgreSQL
 
-PostgreSQL is not required for this phase. Install the optional driver with python -m pip install -e ".[postgres]", then set SENTINEL_DATABASE_URL to a postgresql+psycopg2 URL. Do not place real credentials in committed files. PostgreSQL setup and integration verification remain pending.
+PostgreSQL is not required for this phase. Install the optional driver with python -m pip install -e ".[postgres]", then set SENTINEL_DATABASE_URL to a postgresql+psycopg2 URL. Do not place real credentials in committed files. PostgreSQL server setup and connection verification remain pending.
 
 ## Architecture and database
 
@@ -46,4 +47,4 @@ See docs/architecture.md and docs/database-design.md. The initial migration cont
 
 ## Limitations
 
-This phase establishes a runnable foundation only. The CLI sample command registers catalog metadata; it does not ingest the sample CSV. Database health checks connectivity only. No UI, API service, production authentication, or operational monitoring is implemented yet.
+This phase establishes a runnable foundation only. The sample command registers source/dataset catalog metadata; sample-data generates a CSV fixture but does not ingest it. Database health checks connectivity only. No UI, API service, production authentication, or operational monitoring is implemented yet.
