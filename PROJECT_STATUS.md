@@ -59,7 +59,7 @@ CSV/JSON/API/PostgreSQL ingestion; raw batch writes; validation and quality scor
 |---|---|---|
 | Windows | Verified | CLI and tests executed on Windows |
 | Python | Verified | Project virtual environment uses Python 3.13.5 |
-| Git | Verified | 2.49.0.windows.1; Phase 0/1 audit commit is local and not pushed |
+| Git | Verified | 2.49.0.windows.1; 91b5d3c is on main and origin/main; branch synchronized |
 | SQLite | Verified | Alembic baseline applied; health and idempotent seed verified |
 | PostgreSQL | Partially verified | psycopg2 driver installed; SQLAlchemy engine construction passed; server connection not tested |
 | Docker/Compose | Not verified | Not started |
@@ -69,7 +69,7 @@ CSV/JSON/API/PostgreSQL ingestion; raw batch writes; validation and quality scor
 
 | Category | Latest result | Command / evidence | Notes |
 |---|---|---|---|
-| Unit tests | Passed | python -m pytest: 17 passed | |
+| Unit tests | Passed | 17 passed | |
 | Integration tests | Passed | 1 passed; SQLite migration/health/idempotent seed workflow |
 | Lightweight startup | Passed | init, health, sample, repeated sample, and sample-data exercised |
 | PostgreSQL integration | Not run | Deferred | |
@@ -92,7 +92,7 @@ No benchmarks run. Large 10k/100k/1M runs remain opt-in and belong to later phas
 
 | Date | Change | Files / Modules | Verification |
 |---|---|---|---|
-| 2026-12-19 | Phase 0/1 foundation and verification | src, database/migrations, tests, docs, pyproject.toml, README.md, REQUIREMENTS_TRACKER.md, CI workflow | 18 pytest passed in 1.10s; Ruff passed; pip check clean; Alembic check clean; SQLite and sample CLI checks passed |
+| 2026-12-19 | Phase 0/1 foundation and verification | src, database/migrations, tests, docs, pyproject.toml, README.md, REQUIREMENTS_TRACKER.md, CI workflow | 18 pytest passed in 3.57s; Ruff passed; pip check clean; Alembic check clean; main matches origin/main |
 
 ## 9. Decisions and Assumptions
 
