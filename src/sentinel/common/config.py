@@ -32,3 +32,12 @@ class Settings:
         relative = self.database_url[len(prefix):]
         path = (self.project_root / relative).resolve()
         return f"sqlite:///{path.as_posix()}"
+
+    @property
+    def data_root(self) -> Path:
+        """Root for raw and generated data, overridable for isolated local runs."""
+        configured = os.getenv("SENTINEL_DATA_ROOT")
+        if configured:
+            path = Path(configured).expanduser()
+            return (self.project_root / path).resolve() if not path.is_absolute() else path.resolve()
+        return self.project_root / "data"
